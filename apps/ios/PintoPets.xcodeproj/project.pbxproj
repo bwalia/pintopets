@@ -16,6 +16,7 @@
 		63E54D152C470C2DBA3A418C /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 517751FFAD601CCB505D3F56 /* Models.swift */; };
 		68E1FF86FDED7499DFAF8E77 /* RecordListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A30DD6B4B5760EADE039C7 /* RecordListView.swift */; };
 		6BA6CBF048A7482DCD1BE7B4 /* AccountView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ADFCEAD47E094B6790CED10 /* AccountView.swift */; };
+		6F821339CFADB891FA1A5E0F /* ReviewTour.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA28CA0576CC2F3FF1D0E84F /* ReviewTour.swift */; };
 		7A2E95EB353A2C96DD3660B2 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44F379CBA9480F5A878CCEF6 /* APIClient.swift */; };
 		7D14D68CD35BA4CFDC1B521E /* PintoPetsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A038866D1A123ECCCD923CF2 /* PintoPetsApp.swift */; };
 		846ED3ED24C31986360AE964 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E5A1CFCC0BA868BF22A2034 /* Components.swift */; };
@@ -40,12 +41,20 @@
 			remoteGlobalIDString = 1C2282B39BE206F02E8A62EE;
 			remoteInfo = PintoPets;
 		};
+		E76A2C657AE7010E01A44F85 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7F860551901D1627E695145F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1C2282B39BE206F02E8A62EE;
+			remoteInfo = PintoPets;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		129962482B17FBE2B62B26B5 /* PintoPetsTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PintoPetsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1AC68C656D44648446D62439 /* PintoPets.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PintoPets.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		265B74F98D86B795C77E2A50 /* PetListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetListView.swift; sourceTree = "<group>"; };
+		31F0A3001F92C6B34D8B3333 /* PintoPetsUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PintoPetsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		37EDE03AED76EDDFC0A941CA /* Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
 		4432246CFDF0779EAFC79D7C /* RecordKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordKind.swift; sourceTree = "<group>"; };
 		44F379CBA9480F5A878CCEF6 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
@@ -71,9 +80,18 @@
 		F0F55F1AB499C52E54707CBB /* PintoPetsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PintoPetsTests.swift; sourceTree = "<group>"; };
 		F36734CC96067EEDC7DE0C41 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
 		F53F8898EB8478FB3845DF99 /* ThreadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadView.swift; sourceTree = "<group>"; };
+		FA28CA0576CC2F3FF1D0E84F /* ReviewTour.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewTour.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		0E4BEB174E61EF567A707788 /* PintoPetsUITests */ = {
+			isa = PBXGroup;
+			children = (
+				FA28CA0576CC2F3FF1D0E84F /* ReviewTour.swift */,
+			);
+			path = PintoPetsUITests;
+			sourceTree = "<group>";
+		};
 		328A596814CE071E1C632C9B /* Core */ = {
 			isa = PBXGroup;
 			children = (
@@ -124,6 +142,7 @@
 				DB1DC0756F721F48494F71C3 /* Config */,
 				D2BA572770C05B3198E10B79 /* PintoPets */,
 				5D2BFBFC51C6660BCCA9B0F1 /* PintoPetsTests */,
+				0E4BEB174E61EF567A707788 /* PintoPetsUITests */,
 				F4664AC189FA6F116EA989E2 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -192,6 +211,7 @@
 			children = (
 				1AC68C656D44648446D62439 /* PintoPets.app */,
 				129962482B17FBE2B62B26B5 /* PintoPetsTests.xctest */,
+				31F0A3001F92C6B34D8B3333 /* PintoPetsUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -243,6 +263,24 @@
 			productReference = 129962482B17FBE2B62B26B5 /* PintoPetsTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		9402CCDC18F9F92C4FC709C8 /* PintoPetsUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 88F5D2F3935310A422D460A7 /* Build configuration list for PBXNativeTarget "PintoPetsUITests" */;
+			buildPhases = (
+				60AA6D16F9F1E81FA2C51A23 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				45F01C1E4223EF5F477D74E5 /* PBXTargetDependency */,
+			);
+			name = PintoPetsUITests;
+			packageProductDependencies = (
+			);
+			productName = PintoPetsUITests;
+			productReference = 31F0A3001F92C6B34D8B3333 /* PintoPetsUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -258,6 +296,10 @@
 					};
 					5120966E23116773D59B3A94 = {
 						DevelopmentTeam = PAS2QUVJHC;
+					};
+					9402CCDC18F9F92C4FC709C8 = {
+						DevelopmentTeam = PAS2QUVJHC;
+						TestTargetID = 1C2282B39BE206F02E8A62EE;
 					};
 				};
 			};
@@ -277,6 +319,7 @@
 			targets = (
 				1C2282B39BE206F02E8A62EE /* PintoPets */,
 				5120966E23116773D59B3A94 /* PintoPetsTests */,
+				9402CCDC18F9F92C4FC709C8 /* PintoPetsUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -299,6 +342,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				ACC5586A19F39A3FFCD33097 /* PintoPetsTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		60AA6D16F9F1E81FA2C51A23 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6F821339CFADB891FA1A5E0F /* ReviewTour.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -332,6 +383,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		45F01C1E4223EF5F477D74E5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1C2282B39BE206F02E8A62EE /* PintoPets */;
+			targetProxy = E76A2C657AE7010E01A44F85 /* PBXContainerItemProxy */;
+		};
 		9926BA8F2FAB21B1E8C5D0AA /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 1C2282B39BE206F02E8A62EE /* PintoPets */;
@@ -438,6 +494,23 @@
 			};
 			name = Release;
 		};
+		47D6FD31768C1C60F35D636E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.pintopets.ios.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PintoPets;
+			};
+			name = Debug;
+		};
 		4BCA85AB4C68EE361DE4DCD5 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -543,6 +616,23 @@
 			};
 			name = Release;
 		};
+		72432EB8C4D972AF5EC2FBA9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.pintopets.ios.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PintoPets;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -551,6 +641,15 @@
 			buildConfigurations = (
 				5BA3603E695B9F79855988E9 /* Debug */,
 				0D7083453E6915F55F5FD553 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		88F5D2F3935310A422D460A7 /* Build configuration list for PBXNativeTarget "PintoPetsUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				47D6FD31768C1C60F35D636E /* Debug */,
+				72432EB8C4D972AF5EC2FBA9 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
