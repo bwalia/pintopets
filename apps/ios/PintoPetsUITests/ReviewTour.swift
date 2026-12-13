@@ -434,7 +434,9 @@ final class ReviewTour: XCTestCase {
             }
             pause(3)
         }
-        throw XCTSkip("no sign-up code arrived")
+        // A real failure, not a skip: a skipped test exits 0 and the run would look fine.
+        XCTFail("no sign-up code arrived within 5 minutes")
+        throw TourError.noSignUpCode
     }
 
     private func fetch(_ req: URLRequest) -> Data? {
@@ -445,6 +447,8 @@ final class ReviewTour: XCTestCase {
         return out
     }
 }
+
+private enum TourError: Error { case noSignUpCode }
 
 private extension XCUIElement {
     var isHittableNow: Bool { exists && isHittable }

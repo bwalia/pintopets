@@ -10,6 +10,13 @@
 #
 # It films on a Simulator of its own, made on first use and erased before
 # every run, so nobody's everyday Simulator is touched.
+#
+# Every run writes to the server it targets: a new member and their post, a
+# report, a block and a weight on the demo account. The tour deletes the new
+# account at the end; scripts/review-tour-cleanup.py removes the rest, and
+# everything of a run that fails part-way, when PP_OPSAPI_KEY (an opsk_ key for
+# the server's pintopets workspace) is set. Against production it also needs
+# PP_ALLOW_PROD=1.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -19,6 +26,26 @@ API_URL="${PP_API_URL:-https://pintopets.app}"
 DERIVED="${PP_DERIVED_DATA:-/tmp/pintopets-review-dd}"
 OUT="${PP_RECORDINGS:-$ROOT/build/recordings}"
 CREDS="${PP_DEMO_CREDS:-$HOME/.appstoreconnect/pintopets-appreview.txt}"
+
+if [ "$API_URL" = "https://pintopets.app" ] && [ "${PP_ALLOW_PROD:-}" != 1 ]; then
+  echo "This films against production and writes to it (a new member, a post, a report," >&2
+  echo "a block, a weight on the demo account). Set PP_ALLOW_PROD=1 to go ahead," >&2
+  echo "or PP_API_URL to another server." >&2
+  exit 2
+fi
+if [ -z "${PP_OPSAPI_KEY:-}" ]; then
+  echo "warning: PP_OPSAPI_KEY isn't set, so nothing this run leaves behind is cleaned up." >&2
+fi
+started=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+cleanup() {
+  if [ -n "${PP_OPSAPI_KEY:-}" ]; then
+    echo "==> cleaning up what this run wrote (since $started)"
+    python3 "$ROOT/scripts/review-tour-cleanup.py" "$started" || echo "    cleanup failed; rerun: scripts/review-tour-cleanup.py $started" >&2
+  else
+    echo "==> not cleaned up: rerun with PP_OPSAPI_KEY set: scripts/review-tour-cleanup.py $started" >&2
+  fi
+}
+trap cleanup EXIT
 
 demo_email=$(sed -n 's/^email=//p' "$CREDS")
 demo_password=$(sed -n 's/^password=//p' "$CREDS")
