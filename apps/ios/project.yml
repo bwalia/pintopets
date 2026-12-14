@@ -47,7 +47,28 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/PintoPets.app/PintoPets"
         BUNDLE_LOADER: "$(TEST_HOST)"
+  PintoPetsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - PintoPetsUITests
+    dependencies:
+      - target: PintoPets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.pintopets.ios.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: PintoPets
 schemes:
+  PintoPetsReviewTour:
+    build:
+      targets:
+        PintoPets: all
+        PintoPetsUITests: [test]
+    test:
+      config: Release
+      targets:
+        - PintoPetsUITests
   PintoPets:
     build:
       targets:

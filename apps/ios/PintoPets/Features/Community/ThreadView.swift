@@ -11,6 +11,8 @@ struct ThreadView: View {
     @State private var reporting: ReportTarget?
     @State private var blocking: BlockTarget?
     @State private var blockedName: String?
+    /// Set when the blocked person wrote the discussion itself: it's hidden now, so close it after OK.
+    @State private var closeAfterBlockAlert = false
     @FocusState private var replyFocused: Bool
 
     var body: some View {
@@ -39,7 +41,7 @@ struct ThreadView: View {
             blockedName.map { "\($0) is blocked" } ?? "",
             isPresented: Binding(get: { blockedName != nil }, set: { if !$0 { blockedName = nil } })
         ) {
-            Button("OK") {}
+            Button("OK") { finishBlock() }
         } message: {
             Text("Their posts are hidden from you. If they broke the community guidelines, please report them too.")
         }
@@ -178,21 +180,31 @@ struct ThreadView: View {
         }
     }
 
-    /// Blocks the post's author. Blocking a discussion's author closes it (it's hidden now).
+    /// Blocks the post's author and always confirms with "… is blocked".
+    /// Blocking a discussion's author hides the discussion, so it closes after OK.
     private func block(_ target: BlockTarget) async {
         do {
             let r: DataEnvelope<BlockedMember> = try await session.api.send(
                 "POST", "/api/v1/community/blocks", body: BlockInput(targetType: target.type, targetId: target.id))
-            session.blocksChanged += 1
-            if target.type == "thread" {
-                dismiss()
-            } else {
-                blockedName = r.data.name
+            closeAfterBlockAlert = target.type == "thread"
+            // Let the confirmation dialog finish dismissing, or SwiftUI drops the alert.
+            try? await Task.sleep(for: .milliseconds(350))
+            blockedName = r.data.name.isEmpty ? target.name : r.data.name
+            if !closeAfterBlockAlert {
+                session.blocksChanged += 1
                 await load()
             }
         } catch {
             self.error = error.localizedDescription
         }
+    }
+
+    private func finishBlock() {
+        guard closeAfterBlockAlert else { return }
+        closeAfterBlockAlert = false
+        // Reload Community (the discussion is gone) only once we leave it.
+        session.blocksChanged += 1
+        dismiss()
     }
 
     private func send() async {
