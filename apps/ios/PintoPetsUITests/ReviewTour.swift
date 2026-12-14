@@ -145,15 +145,12 @@ final class ReviewTour: XCTestCase {
         XCTAssertTrue(app.navigationBars["Report"].waitForNonExistence(timeout: 10))
         pause(1)
         confirmDialog(row: app.buttons["Block"].firstMatch, button: "Block")
-        // Blocking takes the post away: the app goes back to the Community list (and may
-        // show "… is blocked" with OK first). Either way, wait until the discussion is gone.
-        let ok = app.alerts.buttons["OK"].firstMatch
-        let deadline = Date().addingTimeInterval(20)
-        while Date() < deadline && app.navigationBars["Discussion"].exists {
-            if ok.exists { pause(2); ok.tap() }
-            pause(0.5)
-        }
-        if ok.exists { pause(2); ok.tap() }
+        // The app confirms with "… is blocked"; OK closes the (now hidden) discussion.
+        let blockedAlert = app.alerts.element(matching: NSPredicate(format: "label ENDSWITH ' is blocked'"))
+        XCTAssertTrue(blockedAlert.waitForExistence(timeout: 20), "no \"… is blocked\" alert")
+        pause(2)
+        blockedAlert.buttons["OK"].tap()
+        XCTAssertTrue(app.navigationBars["Discussion"].waitForNonExistence(timeout: 10))
         XCTAssertFalse(app.navigationBars["Discussion"].exists, "block didn't go through")
         pause(3) // back on the list, the post is gone
         tab("Account")
